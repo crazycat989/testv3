@@ -13143,8 +13143,8 @@ const OpfsExplorer = function () {
 	root = document.getElementById("app");
 try {
 	root.replaceWith(h(App, null)),
-		navigator.serviceWorker.register("/sw.js", {
-			scope: "/",
+		navigator.serviceWorker.register("../sw.js", {
+   			 scope: "../",
 		});
 } catch (s) {
 	console.log(s),
