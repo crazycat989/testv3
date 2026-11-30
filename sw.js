@@ -3,7 +3,7 @@ const BASE = new URL("./", self.registration.scope);
 
 const resource = (path) => new URL(path, BASE).href;
 
-const CACHE_NAME = "v1";
+const CACHE_NAME = "v2-github-pages";
 
 self.addEventListener("fetch", (event) => {
   event.respondWith(
