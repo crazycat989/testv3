@@ -7358,8 +7358,8 @@ hookfmod();
 try {
 	crossOriginIsolated ||
 		console.log("not crossoriginisolated: using service worker");
-	const s = await navigator.serviceWorker.register("/sw.js", {
-		scope: "/",
+	const s = await navigator.serviceWorker.register("../sw.js", {
+    	scope: "../",
 	});
 	s.installing
 		? console.log("Service worker installing")
