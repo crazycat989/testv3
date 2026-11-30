@@ -7358,9 +7358,12 @@ hookfmod();
 try {
 	crossOriginIsolated ||
 		console.log("not crossoriginisolated: using service worker");
-	const s = await navigator.serviceWorker.register("../sw.js", {
-    	scope: "../",
-	});
+	const s = await navigator.serviceWorker.register(
+  		  new URL("../sw.js", import.meta.url).href,
+  		  {
+   		     scope: new URL("../", import.meta.url).href,
+  		  }
+		);
 	s.installing
 		? console.log("Service worker installing")
 		: s.waiting
@@ -13143,9 +13146,12 @@ const OpfsExplorer = function () {
 	root = document.getElementById("app");
 try {
 	root.replaceWith(h(App, null)),
-		navigator.serviceWorker.register("../sw.js", {
-   			 scope: "../",
-		});
+navigator.serviceWorker.register(
+    new URL("../sw.js", import.meta.url).href,
+    {
+        scope: new URL("../", import.meta.url).href,
+    }
+);
 } catch (s) {
 	console.log(s),
 		root.replaceWith(document.createTextNode(`Failed to load: ${s}`));
