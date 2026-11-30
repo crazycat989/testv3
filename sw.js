@@ -67,9 +67,10 @@ async function installCache() {
     "AndyBold.ttf",
     "assets/index.js",
     "assets/index.css",
-    ...Object.keys(
-      bootjson.resources.fingerprinting || {}
-    ).map((r) => "_framework/" + r),
+    // Do not precache bootjson.resources.fingerprinting here.
+    // This webport stores its managed runtime payload outside the static
+    // _framework directory; those 103 manifest entries are not individual
+    // GitHub Pages files and cache.addAll() would fail on the first 404.
   ];
 
   await cache.addAll(resources.map(resource));
