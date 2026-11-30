@@ -7356,22 +7356,37 @@ function hookfmod() {
 }
 hookfmod();
 try {
-	crossOriginIsolated ||
+	if (!crossOriginIsolated) {
 		console.log("not crossoriginisolated: using service worker");
-	const s = await navigator.serviceWorker.register(
-  		  new URL("../sw.js", import.meta.url).href,
-  		  {
-   		     scope: new URL("../", import.meta.url).href,
-  		  }
+		await navigator.serviceWorker.register(
+			new URL("../sw.js", import.meta.url).href,
+			{
+				scope: new URL("../", import.meta.url).href,
+			}
 		);
-	s.installing
-		? console.log("Service worker installing")
-		: s.waiting
-		? console.log("Service worker installed")
-		: s.active &&
-		  (crossOriginIsolated ||
-				(console.log("not crossoriginisolated, reloading"),
-				setTimeout(() => location.reload(), 100)));
+
+		// Do not start .NET until the service worker is active and controls
+		// this page. Its navigation response is what supplies COOP/COEP.
+		await navigator.serviceWorker.ready;
+		if (!navigator.serviceWorker.controller) {
+			await new Promise((resolve) => {
+				navigator.serviceWorker.addEventListener("controllerchange", resolve, {
+					once: true,
+				});
+			});
+		}
+
+		if (!crossOriginIsolated) {
+			const reloadKey = "terrarium-coi-reloaded";
+			if (!sessionStorage.getItem(reloadKey)) {
+				sessionStorage.setItem(reloadKey, "1");
+				console.log("Service worker is controlling the page; reloading for COOP/COEP");
+				location.reload();
+				await new Promise(() => {});
+			}
+			sessionStorage.removeItem(reloadKey);
+		}
+	}
 } catch (s) {
 	console.error(`Registration failed with ${s}`);
 }
